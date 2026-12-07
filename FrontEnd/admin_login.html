@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login — Cit-E Cycling</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../frontend/_shared.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Very blurred, warm-toned background image */
+        .login-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .login-bg::before {
+            content: '';
+            position: absolute;
+            inset: -40px;
+            background-image: url('https://images.unsplash.com/photo-1541625602330-2277a4c46182?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) saturate(1.15) brightness(1.06);
+            transform: scale(1.08);
+        }
+
+        .login-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(253, 251, 247, 0.80) 0%,
+                rgba(255, 242, 232, 0.72) 50%,
+                rgba(253, 251, 247, 0.85) 100%
+            );
+        }
+
+        .login-center {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 1.25rem;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-white);
+            border: 1px solid rgba(232, 83, 14, 0.10);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(232, 83, 14, 0.08), 0 20px 50px rgba(26, 26, 26, 0.06);
+            padding: 2.5rem 2.25rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .login-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--orange-tint);
+            color: var(--orange);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-card .page-title {
+            font-size: 2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .login-card .page-subtitle {
+            font-size: 0.94rem;
+            margin-bottom: 0;
+        }
+
+        /* Light gray inputs that turn orange when clicked/focused */
+        .login-card .form-control {
+            background-color: #F3F4F6;
+            border: 1.5px solid #E5E7EB;
+        }
+
+        .login-card .form-control:focus {
+            background-color: #FFF0E8;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgba(232, 83, 14, 0.16);
+        }
+
+        footer.page-footer {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-bg"></div>
+
+    <nav class="topnav">
+        <a href="index.html" class="nav-logo">Cit<span>-E</span> Cycling</a>
+        <div class="nav-links">
+            <a href="index.html">← Back to Home</a>
+        </div>
+    </nav>
+
+    <main class="login-center">
+        <div class="login-card">
+            <div class="breadcrumb" style="justify-content:center; margin-bottom:1.25rem;">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-current">Staff Login</span>
+            </div>
+
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <div class="page-title">Staff <span>Login</span></div>
+                <p class="page-subtitle">Authorised event staff only. Enter your credentials to access the admin portal.</p>
+            </div>
+
+            <form action="../backend/login.php" method="POST" id="loginForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" name="username" placeholder="Enter username" required>
+                    <div class="invalid-feedback">Please enter your username.</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" placeholder="Enter password" required>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top:1rem">Login to Portal →</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="page-footer">© 2026 Cit-E Cycling</footer>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            if (!this.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+            this.classList.add('was-validated');
+        });
+    </script>
+</body>
+</html>
